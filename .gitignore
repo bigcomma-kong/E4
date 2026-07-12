@@ -1,0 +1,17 @@
+# Local Claude Code data
+.claude/
+
+# Large archives / build artifacts
+index.zip
+
+# Documents (competition guides, brand guidelines, submission forms)
+*.pdf
+*.docx
+
+# Adobe / vector source originals
+*.ai
+*.eps
+yojin_private_decompressed.txt
+
+# Rendered / test image artifacts
+*rendered*.png

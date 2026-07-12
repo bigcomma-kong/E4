@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 마스턴투자운용 아이디어 공모전 (성수 무신사 E4 개발사업 프로젝트) · 접수 안내</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23182d65'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EE%3Ctspan fill='%237fa8ff'%3E4%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#08090d; --bg2:#0d0f15; --panel:#12141c; --panel2:#161925;
+  --line:rgba(255,255,255,.09);
+  --txt:#f4f5f7; --muted:#9aa0ad; --dim:#5b6170;
+  /* Mastern brand navy anchor */
+  --navy:#182D65;
+  /* bright accent family (for text-clip & graphics on dark bg) */
+  --lime:#5b8def; --cyan:#3f6fd6;
+  --grad:linear-gradient(100deg,#7fa8ff 0%,#4a78e0 100%);          /* bright — text clip / thin elements */
+  --grad-solid:linear-gradient(125deg,#2c4a9e 0%,#182d65 100%);    /* deep navy — solid fills + white text */
+  --font:"Pretendard Variable",Pretendard,system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--font);font-size:17px;line-height:1.6;
+  letter-spacing:-.01em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lime);color:#08090d}
+
+/* noise + aurora ambience */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.aurora{position:fixed;width:62vw;height:62vw;border-radius:50%;filter:blur(120px);opacity:.16;z-index:0;pointer-events:none}
+.aurora.a1{background:#5b8def;top:-30vw;right:-20vw;animation:drift1 26s ease-in-out infinite}
+.aurora.a2{background:#182d65;bottom:-34vw;left:-22vw;animation:drift2 32s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(-10vw,8vw)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(8vw,-9vw)}}
+main,header,footer,nav{position:relative;z-index:2}
+
+/* ===== custom cursor ===== */
+.cursor{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--lime);z-index:999;
+  pointer-events:none;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .25s;mix-blend-mode:difference}
+.cursor.grow{width:54px;height:54px}
+@media (hover:none){.cursor{display:none}}
+
+/* ===== nav ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;justify-content:center;
+  background:rgba(8,9,13,.55);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--line)}
+.nav-in{width:min(1280px,94%);height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:16px;letter-spacing:.04em;color:var(--txt);text-decoration:none}
+.logo i{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{color:var(--muted);font-size:13.5px;text-decoration:none;letter-spacing:.02em;transition:color .25s}
+.nav-links a:hover{color:var(--txt)}
+.nav-cta{background:var(--grad-solid);color:#fff !important;font-weight:700;padding:9px 20px;border-radius:9999px;font-size:13.5px;
+  border:1px solid rgba(127,168,255,.35)}
+
+/* ===== marquee ===== */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.02);padding:14px 0}
+.mq-track{display:flex;gap:48px;width:max-content;animation:mq 24s linear infinite;white-space:nowrap}
+.mq-track span{font-size:14px;font-weight:700;letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
+.mq-track span.lit{color:var(--lime)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ===== hero ===== */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;
+  padding:140px 0 0}
+.hero-video{position:absolute;inset:0;z-index:0}
+.hero-video video{width:100%;height:100%;object-fit:cover;opacity:.38;filter:saturate(.85) contrast(1.05)}
+.hero-video::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,9,13,.72) 0%,rgba(24,45,101,.20) 45%,rgba(8,9,13,.96) 100%)}
+.hero-in{width:min(1280px,94%);margin:0 auto;position:relative;z-index:2;padding-bottom:30px}
+.hero .tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.18em;color:var(--muted);
+  text-transform:uppercase;margin-bottom:26px}
+.hero .tag::before{content:"";width:34px;height:1px;background:var(--lime)}
+.kinetic{font-size:clamp(52px,10.5vw,148px);font-weight:800;line-height:.98;letter-spacing:-.035em;text-transform:uppercase}
+.kinetic .row{display:block;overflow:hidden}
+.kinetic .word{display:inline-block;transform:translateY(110%);animation:wordUp 1s cubic-bezier(.16,1,.3,1) forwards}
+.kinetic .outline{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.65)}
+.kinetic .fill-grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes wordUp{to{transform:translateY(0)}}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:34px;flex-wrap:wrap}
+.hero-sub p{max-width:560px;color:var(--muted);font-size:16.5px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+.hero-sub p b{color:var(--txt);font-weight:600}
+.hero-title{margin-top:30px;font-size:clamp(14px,1.85vw,20px);font-weight:700;color:var(--txt);
+  letter-spacing:-.012em;white-space:nowrap}
+.hero-title .proj{color:var(--muted);font-weight:600}
+@media (max-width:680px){.hero-title{white-space:normal;word-break:keep-all}.hero-title .proj{display:block}}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:9999px;font-size:15.5px;
+  font-weight:700;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s,box-shadow .3s;will-change:transform}
+.btn:active{transform:scale(.96)}
+.btn-lime{background:var(--grad-solid);color:#fff;border:1px solid rgba(127,168,255,.3)}
+.btn-lime:hover{box-shadow:0 0 46px rgba(44,74,158,.6)}
+.btn-line{border-color:rgba(255,255,255,.3);color:var(--txt)}
+.btn-line:hover{border-color:var(--lime);color:var(--lime)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:46px}
+.hstat{padding:22px 8px 26px;border-left:1px solid var(--line)}
+.hstat:first-child{border-left:none}
+.hstat .v{font-size:clamp(20px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hstat .v em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hstat .k{font-size:12px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin-top:6px}
+
+/* ===== section scaffolding ===== */
+section{padding:130px 0}
+.wrap{width:min(1280px,94%);margin:0 auto}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head .idx{font-size:13px;letter-spacing:.22em;color:var(--lime);text-transform:uppercase;display:block;margin-bottom:14px}
+.sec-head h2{font-size:clamp(34px,5vw,64px);font-weight:800;line-height:1.04;letter-spacing:-.03em}
+.sec-head h2 .ghost{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.4)}
+.sec-head .desc{max-width:380px;color:var(--muted);font-size:15.5px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv[data-d="1"]{transition-delay:.1s}.rv[data-d="2"]{transition-delay:.2s}
+.rv[data-d="3"]{transition-delay:.3s}.rv[data-d="4"]{transition-delay:.4s}
+
+/* ===== Value-Add scrollytelling ===== */
+.va{background:var(--bg2);border-block:1px solid var(--line)}
+.va-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.va-copy h3{font-size:clamp(26px,3.4vw,40px);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin-bottom:22px}
+.va-copy h3 i{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.va-copy p{color:#c3c9d4;font-size:16px;margin-bottom:14px}
+.va-copy p b{color:var(--txt)}
+.va-steps{margin-top:30px;display:grid;gap:12px}
+.va-step{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:14px;
+  background:rgba(255,255,255,.02);transition:border-color .3s,background .3s}
+.va-step:hover{border-color:rgba(91,141,239,.5);background:rgba(91,141,239,.07)}
+.va-step .n{font-size:12px;font-weight:800;color:#fff;background:var(--grad-solid);border-radius:9999px;
+  min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.va-step .t b{display:block;font-size:15.5px;font-weight:700;color:var(--txt)}
+.va-step .t span{font-size:14px;color:#c3c9d4;line-height:1.5}
+/* SVG visual */
+.va-visual{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:34px 30px 26px;position:relative;overflow:hidden}
+.va-visual .vh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.va-visual .vh .lab{font-size:12px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+.va-visual .val{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
+.va-visual .val small{font-size:14px;color:var(--muted);font-weight:500}
+.va-visual .val .up{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#vaSvg{width:100%;height:auto;display:block}
+.skyline path,.skyline rect{transition:none}
+.grow-line{stroke-dasharray:1000;stroke-dashoffset:1000}
+.va-visual.run .grow-line{animation:dash 2.4s cubic-bezier(.3,0,.2,1) forwards .3s}
+@keyframes dash{to{stroke-dashoffset:0}}
+.bldg{transform-origin:bottom;transform:scaleY(0)}
+.va-visual.run .bldg{animation:rise 1.1s cubic-bezier(.16,1,.3,1) forwards}
+.va-visual.run .bldg.b2{animation-delay:.18s}.va-visual.run .bldg.b3{animation-delay:.36s}
+.va-visual.run .bldg.b4{animation-delay:.54s}.va-visual.run .bldg.b5{animation-delay:.72s}
+@keyframes rise{to{transform:scaleY(1)}}
+.pulse-dot{animation:pd 2.2s ease-in-out infinite}
+@keyframes pd{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ===== bento ===== */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:16px}
+.bcard{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:28px;position:relative;
+  overflow:hidden;transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .45s;will-change:transform}
+.bcard:hover{transform:translateY(-6px);border-color:rgba(91,141,239,.55)}
+.bcard .bk{font-size:12px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+.bcard .bv{font-weight:800;letter-spacing:-.02em;margin-top:10px}
+.bcard .bd{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+.bcard .bd b{color:var(--txt)}
+.b-prize{grid-column:span 3;grid-row:span 2;background:linear-gradient(140deg,rgba(91,141,239,.18),rgba(24,45,101,.55)),var(--panel);
+  display:flex;flex-direction:column;justify-content:space-between;border-color:rgba(91,141,239,.28)}
+.b-prize .bv{font-size:clamp(44px,5.4vw,72px);line-height:1;font-variant-numeric:tabular-nums}
+.b-prize .bv i{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b-prize .bv small{font-size:.36em;color:var(--muted);font-weight:600}
+.b-theme{grid-column:span 3;grid-row:span 2}
+.b-theme .bv{font-size:21px;line-height:1.35}
+.b-theme .bv i{font-style:normal;color:var(--lime)}
+.b-who{grid-column:span 2}.b-team{grid-column:span 2}.b-host{grid-column:span 2}
+.b-who .bv,.b-team .bv,.b-host .bv{font-size:24px}
+.b-intern{grid-column:span 4;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.b-intern .bv{font-size:20px}
+.b-intern .chips{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.plogo{display:block;width:auto;object-fit:contain}
+.plogo.white{filter:brightness(0) invert(1)}
+.chip{border:1px solid rgba(255,255,255,.22);border-radius:9999px;padding:11px 22px;font-size:18px;font-weight:700;
+  color:var(--txt);letter-spacing:-.01em;transition:border-color .3s,color .3s}
+.chip:hover{border-color:var(--lime);color:var(--lime)}
+.b-dday{grid-column:span 2;background:var(--grad-solid);color:#fff;display:flex;flex-direction:column;justify-content:space-between;
+  border:1px solid rgba(127,168,255,.3)}
+.b-dday .bk{color:rgba(255,255,255,.7)}
+.b-dday .bv{font-size:clamp(34px,4vw,52px);line-height:1;font-variant-numeric:tabular-nums}
+
+/* ===== timeline ===== */
+.tl{background:var(--bg2);border-block:1px solid var(--line)}
+.tl-rail{position:relative;margin-top:20px}
+.tl-bar{position:absolute;top:11px;left:0;right:0;height:2px;background:var(--line)}
+.tl-fill{display:block;height:100%;width:0;background:var(--grad);transition:width 2.4s cubic-bezier(.16,1,.3,1)}
+.tl-row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;position:relative}
+.tl-item{padding-top:0}
+.tl-item .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--dim);background:var(--bg2);margin-bottom:20px;
+  position:relative;z-index:2;transition:all .4s}
+.tl-item.on .dot{border-color:var(--lime);background:var(--lime);box-shadow:0 0 0 8px rgba(91,141,239,.18)}
+.tl-item .dt{font-size:13.5px;font-weight:800;color:var(--lime);letter-spacing:.02em}
+.tl-item .tt{font-size:16.5px;font-weight:700;margin-top:6px;letter-spacing:-.015em}
+.tl-item .ts{font-size:13px;color:var(--dim);margin-top:4px}
+.tl-note{margin-top:42px;font-size:13px;color:var(--dim)}
+
+/* ===== awards ===== */
+.aw-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;perspective:1200px}
+.aw{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:34px 22px;text-align:center;
+  transition:border-color .4s;transform-style:preserve-3d;will-change:transform}
+.aw .ico{font-size:34px;display:block;margin-bottom:14px}
+.aw .rk{font-size:13px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.aw .am{font-size:25px;font-weight:800;margin-top:10px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.aw .ct{font-size:12.5px;color:var(--dim);margin-top:6px}
+.aw.top{background:linear-gradient(150deg,rgba(91,141,239,.20),rgba(24,45,101,.45)),var(--panel);border-color:rgba(91,141,239,.5)}
+.aw.top .am{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.aw-foot{margin-top:30px;text-align:center;color:var(--muted);font-size:14.5px}
+.aw-foot b{color:var(--lime)}
+
+/* ===== apply ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:30px 24px;position:relative;overflow:hidden;
+  transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .45s}
+.step:hover{transform:translateY(-6px);border-color:rgba(91,141,239,.55)}
+.step .big{position:absolute;right:14px;top:6px;font-size:84px;font-weight:800;letter-spacing:-.04em;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);line-height:1}
+.step h3{font-size:18px;font-weight:800;margin:46px 0 10px;letter-spacing:-.02em}
+.step p{font-size:14px;color:var(--muted);line-height:1.6}
+.step p b{color:var(--txt)}
+.req{margin-top:60px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--panel)}
+.req-r{display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--line)}
+.req-r:last-child{border-bottom:none}
+.req-r .k{padding:20px 28px;font-size:14px;font-weight:700;letter-spacing:.04em;color:var(--muted);background:rgba(255,255,255,.02);
+  display:flex;align-items:center;text-transform:uppercase}
+.req-r .v{padding:20px 28px;font-size:15.5px}
+.req-r .v b{color:var(--lime);font-weight:700}
+
+/* faq */
+.faq{margin-top:60px}
+.fq{border-bottom:1px solid var(--line)}
+.fq button{width:100%;background:none;border:none;color:var(--txt);font-family:inherit;text-align:left;
+  font-size:17px;font-weight:700;letter-spacing:-.015em;padding:26px 4px;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:16px}
+.fq .pm{color:var(--lime);font-size:22px;font-weight:400;transition:transform .35s;line-height:1}
+.fq.open .pm{transform:rotate(45deg)}
+.fq .ans{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)}
+.fq .ans p{padding:0 4px 26px;color:var(--muted);font-size:15px;line-height:1.7}
+
+/* ===== final cta ===== */
+.final{position:relative;overflow:hidden;text-align:center;border-top:1px solid var(--line)}
+.final h2{font-size:clamp(40px,7.4vw,96px);font-weight:800;letter-spacing:-.035em;line-height:1.02;text-transform:uppercase}
+.final h2 .fill-grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.final p{color:var(--muted);margin-top:22px;font-size:17px}
+.final .btn{margin-top:38px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:46px 0 40px;background:var(--bg2)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;line-height:1.8}
+footer b{color:var(--muted)}
+
+/* responsive */
+@media (max-width:1024px){
+  .va-grid{grid-template-columns:1fr}
+  .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto}
+  .b-prize,.b-theme,.b-intern{grid-column:span 2}
+  .b-who,.b-team,.b-host,.b-dday{grid-column:span 1}
+  .aw-grid{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .tl-row{grid-template-columns:repeat(3,1fr);row-gap:36px}
+  .tl-bar{display:none}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .hstat:nth-child(3){border-left:none}
+}
+@media (max-width:640px){
+  section{padding:84px 0}
+  .nav-links a:not(.nav-cta){display:none}
+  .bento{grid-template-columns:1fr}
+  .b-prize,.b-theme,.b-who,.b-team,.b-host,.b-intern,.b-dday{grid-column:span 1}
+  .aw-grid,.steps{grid-template-columns:1fr}
+  .tl-row{grid-template-columns:repeat(2,1fr)}
+  .req-r{grid-template-columns:1fr}
+  .req-r .k{padding:16px 24px 2px;background:none}
+  .req-r .v{padding:6px 24px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+  .hero-video video{display:none}
+}
+</style>
+</head>
+<body>
+<div class="aurora a1"></div><div class="aurora a2"></div>
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#top">MASTERN <i>E4</i></a>
+    <div class="nav-links">
+      <a href="#value">Value-Add</a>
+      <a href="#info">개요</a>
+      <a href="#schedule">일정</a>
+      <a href="#awards">시상</a>
+      <a class="nav-cta" href="#apply">접수 안내</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-video" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="metadata"
+      poster="">
+      <source src="https://videos.pexels.com/video-files/2818546/2818546-hd_1920_1080_24fps.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-in">
+    <div class="tag">2026 마스턴투자운용 아이디어 공모전 · 성수 무신사 E4 개발사업 프로젝트</div>
+    <h1 class="kinetic" id="kinetic">
+      <span class="row"><span class="word" style="animation-delay:.1s">Add</span> <span class="word outline" style="animation-delay:.22s">Your</span></span>
+      <span class="row"><span class="word outline" style="animation-delay:.34s">Idea,</span></span>
+      <span class="row"><span class="word fill-grad" style="animation-delay:.48s">Raise</span> <span class="word" style="animation-delay:.6s">the</span> <span class="word" style="animation-delay:.72s">Value.</span></span>
+    </h1>
+    <p class="hero-title">2026 마스턴투자운용 아이디어 공모전 <span class="proj">(성수 무신사 E4 개발사업 프로젝트)</span></p>
+    <div class="hero-sub">
+      <p>실제 개발사업 E4를 무대로 공간의 가치를 끌어올릴 아이디어를 찾습니다.<br>
+      선발된 팀은 업계 전문가 앞에서 직접 발표하며,<br>
+      실무 전문가들의 코칭과 멘토링을 통해 아이디어를 더욱 발전시킬 기회를 얻게 됩니다.<br>
+      상금과 인턴십 기회도 함께 제공합니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-lime magnetic" href="#apply">접수 안내 보기 →</a>
+        <a class="btn btn-line magnetic" href="#value">Value-Add란?</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="v">총 <em data-count="2400">0</em>만원 +α</div><div class="k">Total Prize</div></div>
+      <div class="hstat"><div class="v">국내외 대학(원)생</div><div class="k">Eligibility</div></div>
+      <div class="hstat"><div class="v">2~3인 팀</div><div class="k">Team</div></div>
+      <div class="hstat"><div class="v"><em>2026. 7. 10.</em> 공고</div><div class="k">Kick-off</div></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track">
+      <span>E4 Value-Add Idea Competition</span><span class="lit">●</span>
+      <span>접수 2026. 7. 20 – 8. 11</span><span class="lit">●</span>
+      <span>Total Prize ₩24,000,000 +α</span><span class="lit">●</span>
+      <span>Final PT 8. 21</span><span class="lit">●</span>
+      <span>E4 Value-Add Idea Competition</span><span class="lit">●</span>
+      <span>접수 2026. 7. 20 – 8. 11</span><span class="lit">●</span>
+      <span>Total Prize ₩24,000,000 +α</span><span class="lit">●</span>
+      <span>Final PT 8. 21</span><span class="lit">●</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= VALUE-ADD ================= -->
+<section class="va" id="value">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="idx">01 — What is Value-Add</span>
+        <h2>같은 땅, 같은 건물.<br><span class="ghost">가치는 아이디어가 만든다.</span></h2></div>
+      <p class="desc">밸류애드(Value-add)는 잠재력 있는 자산에 기획과 운영의 한 끗을 더해 가치를 끌어올리는 부동산 투자 전략입니다.</p>
+    </div>
+    <div class="va-grid">
+      <div class="va-copy rv" data-d="1">
+        <h3>비어 있던 공간이<br><i>도시의 목적지</i>가 되기까지.</h3>
+        <p>낡은 오피스가 크리에이터의 거점으로, 한적한 리테일이 줄 서는 공간으로 -
+        <b>관점을 바꾸는 순간 자산의 미래 가치가 달라집니다.</b></p>
+        <p>이번 공모전에서 여러분이 할 일이 바로 그것입니다. E4 개발사업의 잠재력을 읽고,
+        가치를 끌어올릴 전략을 제안하세요.</p>
+        <div class="va-steps">
+          <div class="va-step"><span class="n">1</span><div class="t"><b>발견 Discover</b><span>자산과 입지의 숨은 잠재력을 읽는다</span></div></div>
+          <div class="va-step"><span class="n">2</span><div class="t"><b>개선 Improve</b><span>공간·운영·콘텐츠·테크로 경험을 재설계한다</span></div></div>
+          <div class="va-step"><span class="n">3</span><div class="t"><b>상승 Value-Up</b><span>수요가 모이고, 자산 가치가 오른다</span></div></div>
+        </div>
+      </div>
+      <div class="va-visual rv" data-d="2" id="vaVisual">
+        <div class="vh"><span class="lab">Asset Value Simulation</span>
+          <div class="val"><span class="up" id="vaCounter">100</span><small> Value Index</small></div></div>
+        <svg id="vaSvg" viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- grid -->
+          <g stroke="rgba(255,255,255,.06)" stroke-width="1">
+            <line x1="0" y1="300" x2="520" y2="300"/><line x1="0" y1="240" x2="520" y2="240"/>
+            <line x1="0" y1="180" x2="520" y2="180"/><line x1="0" y1="120" x2="520" y2="120"/>
+            <line x1="0" y1="60" x2="520" y2="60"/>
+          </g>
+          <!-- skyline -->
+          <g class="skyline">
+            <rect class="bldg b1" x="40"  y="220" width="56" height="80"  rx="3" fill="rgba(255,255,255,.10)"/>
+            <rect class="bldg b2" x="116" y="190" width="56" height="110" rx="3" fill="rgba(255,255,255,.14)"/>
+            <rect class="bldg b3" x="192" y="150" width="56" height="150" rx="3" fill="rgba(127,168,255,.20)"/>
+            <rect class="bldg b4" x="268" y="110" width="56" height="190" rx="3" fill="rgba(74,120,224,.40)"/>
+            <rect class="bldg b5" x="344" y="60"  width="64" height="240" rx="3" fill="rgba(127,168,255,.50)"/>
+            <!-- windows on hero building -->
+            <g fill="rgba(8,9,13,.5)">
+              <rect class="bldg b5" x="356" y="80"  width="10" height="10"/><rect class="bldg b5" x="372" y="80"  width="10" height="10"/><rect class="bldg b5" x="388" y="80"  width="10" height="10"/>
+              <rect class="bldg b5" x="356" y="104" width="10" height="10"/><rect class="bldg b5" x="372" y="104" width="10" height="10"/><rect class="bldg b5" x="388" y="104" width="10" height="10"/>
+              <rect class="bldg b5" x="356" y="128" width="10" height="10"/><rect class="bldg b5" x="372" y="128" width="10" height="10"/><rect class="bldg b5" x="388" y="128" width="10" height="10"/>
+            </g>
+          </g>
+          <!-- value growth line -->
+          <path class="grow-line" d="M 30 286 C 120 280, 150 250, 210 216 S 330 120, 420 64"
+            stroke="url(#g1)" stroke-width="3.5" stroke-linecap="round"/>
+          <circle class="pulse-dot" cx="420" cy="64" r="6" fill="#7fa8ff"/>
+          <circle cx="420" cy="64" r="12" fill="none" stroke="rgba(127,168,255,.5)" stroke-width="1.5"/>
+          <defs>
+            <linearGradient id="g1" x1="30" y1="286" x2="420" y2="64" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#4a78e0"/><stop offset="1" stop-color="#7fa8ff"/>
+            </linearGradient>
+          </defs>
+          <!-- baseline -->
+          <line x1="20" y1="300" x2="500" y2="300" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENTO 개요 ================= -->
+<section id="info">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="idx">02 — Overview</span>
+        <h2>한눈에 보는<br><span class="ghost">공모전 개요.</span></h2></div>
+      <p class="desc">아이디어 제안으로 끝나지 않습니다. 실제 프로젝트 기반의 실전형 공모전입니다.</p>
+    </div>
+    <div class="bento">
+      <div class="bcard b-prize rv"><div>
+          <div class="bk">Total Prize</div>
+          <div class="bv"><i data-count="2400">0</i><small> 만원 +α</small></div></div>
+        <div class="bd">대상 1,000 · 최우수상 500 · 금상 300 · 은상 200×2 · 동상 100×2 · 특별상 3팀(상품)<br><b>총 10개 팀 시상</b></div>
+      </div>
+      <div class="bcard b-theme rv" data-d="1">
+        <div class="bk">Theme</div>
+        <div class="bv">성수 무신사 캠퍼스 E4 개발사업의<br><i>밸류애드 투자전략</i> 기획</div><br>
+        <div class="bd">운용역 관점의 실전 투자기획 - 시장분석 · 투자구조 · 재무모델 · 리스크 · IR 발표.<br>상세 과업은 7/10 RFP 공개</div>
+      </div>
+      <div class="bcard b-who rv" data-d="1"><div class="bk">Who</div><div class="bv">국내외 대학(원)생</div><div class="bd">재학생 · 전공 무관</div></div>
+      <div class="bcard b-team rv" data-d="2"><div class="bk">Team</div><div class="bv">2~3인 1팀</div><div class="bd">학교·전공 혼합 구성 환영</div></div>
+      <div class="bcard b-host rv" data-d="3"><div class="bk">Host</div><div class="bv">마스턴투자운용</div><div class="bd">부동산 전문 자산운용사</div></div>
+      <div class="bcard b-intern rv" data-d="2">
+        <div><div class="bk">Partners &amp; Internship</div><div class="bv">후원사 인턴십 기회</div></div>
+        <div class="chips">
+          <img class="plogo white" src="samsung.svg" alt="삼성물산 건설부문" style="height:70px">
+          <img class="plogo white" src="yojin.svg" alt="요진건설산업" style="height:70px">
+          <img class="plogo" src="musinsa.svg" alt="무신사" style="height:25px">
+        </div>
+      </div>
+      <div class="bcard b-dday rv" data-d="3"><div class="bk">Deadline · 8. 11.</div><div class="bv" id="dday2">D-—</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section class="tl" id="schedule">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="idx">03 — Schedule</span>
+        <h2>48일의 여정,<br><span class="ghost">7월 10일 시작.</span></h2></div>
+      <p class="desc">공고부터 시상식까지. 세부 일정은 운영 상황에 따라 일부 조정될 수 있습니다.</p>
+    </div>
+    <div class="tl-rail rv" data-d="1" id="tlRail">
+      <div class="tl-bar"><span class="tl-fill" id="tlFill"></span></div>
+      <div class="tl-row">
+        <div class="tl-item"><div class="dot"></div><div class="dt">7. 10.</div><div class="tt">공모전 공고</div><div class="ts">RFP 배포</div></div>
+        <div class="tl-item"><div class="dot"></div><div class="dt">7.20 – 8.11</div><div class="tt">신청·작품 접수</div><div class="ts">제출 마감 8.11</div></div>
+        <div class="tl-item"><div class="dot"></div><div class="dt">8. 12 – 17.</div><div class="tt">1차 서류심사</div><div class="ts">파이널 7팀 선발</div></div>
+        <div class="tl-item"><div class="dot"></div><div class="dt">8. 18.</div><div class="tt">파이널 대상 발표</div><div class="ts">본선 진출팀 공지</div></div>
+        <div class="tl-item"><div class="dot"></div><div class="dt">8. 21.</div><div class="tt">Final Presentation</div><div class="ts">발표20분＋질의10분<br>@교보타워 5층 노블리에홀</div></div>
+        <div class="tl-item"><div class="dot"></div><div class="dt">8. 27.</div><div class="tt">시상식</div><div class="ts">수상 발표·네트워킹</div></div>
+      </div>
+      <p class="tl-note">※ 세부 일정은 운영 상황에 따라 일부 조정될 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AWARDS ================= -->
+<section id="awards">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="idx">04 — Awards</span>
+        <h2>총상금 2,400만원,<br><span class="ghost">그리고 그 이상.</span></h2></div>
+      <p class="desc">상금과 함께 인턴십, 업계 네트워킹의 기회가 주어집니다.</p>
+    </div>
+    <div class="aw-grid">
+      <div class="aw top tilt rv"><span class="ico">🏆</span><div class="rk">대상 · 1팀</div><div class="am">1,000만원</div><div class="ct">트로피·인턴십</div></div>
+      <div class="aw tilt rv" data-d="1"><span class="ico">🏅</span><div class="rk">최우수상 · 1팀</div><div class="am">500만원</div><div class="ct">상패</div></div>
+      <div class="aw tilt rv" data-d="2"><span class="ico">🥇</span><div class="rk">금상 · 1팀</div><div class="am">300만원</div><div class="ct">상패</div></div>
+      <div class="aw tilt rv" data-d="3"><span class="ico">🥈</span><div class="rk">은상 · 2팀</div><div class="am">각 200만원</div><div class="ct">총 400만원</div></div>
+      <div class="aw tilt rv" data-d="4"><span class="ico">🥉</span><div class="rk">동상 · 2팀</div><div class="am">각 100만원</div><div class="ct">총 200만원</div></div>
+      <div class="aw tilt rv" data-d="4"><span class="ico">🎁</span><div class="rk">특별상 · 3팀</div><div class="am">소정의 상품</div><div class="ct">후원사 제공</div></div>
+    </div>
+    <p class="aw-foot rv" data-d="2"><b>대상 수상팀</b>에게는 주관사 또는 후원사 중 최소 1곳에서 인턴십 기회가 제공됩니다 (시기 추후 통보).</p>
+  </div>
+</section>
+
+<!-- ================= APPLY ================= -->
+<section class="tl" id="apply">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="idx">05 — How to Apply</span>
+        <h2>접수 안내,<br><span class="ghost">네 단계면 끝.</span></h2></div>
+      <p class="desc">7월 10일 공고와 함께 배포되는 RFP·제출 양식을 확인하세요.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="big">01</span><h3>팀 구성</h3><p>국내외 대학(원)생 <b>2~3인</b>으로 팀 결성. 전공 무관, 다양한 전공의 팀 구성을 환영합니다.</p></div>
+      <div class="step rv" data-d="1"><span class="big">02</span><h3>RFP 확인</h3><p><b>7/10 공고</b>와 함께 배포되는 RFP에서 E4 과업 내용과 제출 양식을 확인합니다.</p></div>
+      <div class="step rv" data-d="2"><span class="big">03</span><h3>작품 제출</h3><p>PPT·재무모델 등을 완성, <b>7/20~8/11</b> Google Form을 통하여 온라인 접수합니다.</p></div>
+      <div class="step rv" data-d="3"><span class="big">04</span><h3>PT &amp; 시상</h3><p>서류심사 통과 팀은 <b>8/21 Final PT</b>에서 발표, 8/27 시상식에서 결과를 확인합니다.</p></div>
+    </div>
+
+    <div class="rfp-dl rv" data-d="2" style="margin-top:32px;text-align:center">
+      <a class="btn btn-line magnetic">RFP·제출 양식 다운로드 ↓</a>
+    </div>
+
+    <div class="req rv" data-d="1">
+      <div class="req-r"><div class="k">참가 자격</div><div class="v">국내외 대학(원) 재학생 / <b>전공 무관</b></div></div>
+      <div class="req-r"><div class="k">팀 구성</div><div class="v">2~3인 1팀 · 1인 1팀만 참여 가능 (팀 단위 참가만 허용)</div></div>
+      <div class="req-r"><div class="k">접수 기간</div><div class="v"><b>2026. 7. 20.(월) ~ 8. 11.(화) 17:00</b></div></div>
+      <div class="req-r"><div class="k">제출물</div><div class="v">PPT 발표자료·재무모델(Excel) <b>필수</b> / 건물 디자인·건축도면·기타 참고자료 (RFP·제출 양식 기준)</div></div>
+      <div class="req-r"><div class="k">제출 서식</div><div class="v">참가신청서·개인정보 수집·이용 동의서·비밀유지서약서 <b>필수</b> / AI 도구 활용 시 AI 사용 현황 신고서 필수(미신고 시 실격) / 수상작 활용 동의서는 수상 통보 후 제출</div></div>
+      <div class="req-r"><div class="k">접수 방법</div><div class="v">Google Form 온라인 접수</div></div>
+      <div class="req-r"><div class="k">RFP·제출 양식</div><div class="v"><a style="color:var(--lime);font-weight:700;text-decoration:none;border-bottom:1px solid var(--lime);padding-bottom:2px">RFP·제출 양식 다운로드 ↓</a></div></div>
+      <div class="req-r"><div class="k">문의</div><div class="v">마스턴투자운용㈜ 커뮤니케이션실 · <b>contest@mastern.co.kr</b> (평일 09:00~18:00)</div></div>
+    </div>
+
+    <div class="faq rv" data-d="2">
+      <div class="fq"><button>서로 다른 학교·전공의 학생끼리 팀을 만들어도 되나요?<span class="pm">+</span></button>
+        <div class="ans"><p>네. 전공 무관으로 참여할 수 있으며, 학교·전공 혼합 구성을 환영합니다. 팀원 전원이 국내외 대학(원) 재학생이면 참가 가능합니다(팀 단위 참가만 허용).</p></div></div>
+      <div class="fq"><button>E4 프로젝트 정보는 어디서 확인하나요?<span class="pm">+</span></button>
+        <div class="ans"><p>7월 10일 공고와 함께 배포되는 RFP에 무신사 캠퍼스 E4 개발사업(성수동2가 273-18·273-35 일원) 개요와 과업 내용, 참고펀드 자료가 포함됩니다. 공고 후 안내 채널에서 확인해 주세요.</p></div></div>
+      <div class="fq"><button>인턴십은 어떻게 연계되나요?<span class="pm">+</span></button>
+        <div class="ans"><p>인턴십은 대상 수상팀을 대상으로, 주관사 또는 후원사(삼성물산 건설부문·요진건설·무신사) 중 최소 1곳에서 진행될 예정이며, 구체적 시기와 방식은 추후 통보됩니다.</p></div></div>
+      <div class="fq"><button>AI 도구(ChatGPT 등)를 사용해도 되나요?<span class="pm">+</span></button>
+        <div class="ans"><p>네, 사용할 수 있습니다. 다만 ChatGPT·Gemini·Claude 등 생성형 AI를 활용한 경우 <b>AI 사용 현황 신고서(서식 4)</b>를 반드시 제출해야 하며, 미신고 시 실격 처리될 수 있습니다.</p></div></div>
+      <div class="fq"><button>제출 아이디어의 저작권은 어떻게 되나요?<span class="pm">+</span></button>
+        <div class="ans"><p>출품작의 저작권은 참가자(팀)에게 귀속됩니다. 다만 수상작에 한해 주최·후원사가 공모전 운영·홍보·전시 등 목적으로 비독점적으로 사용할 수 있으며, 세부 사항은 RFP·참가 규정 및 수상작 활용 동의서(서식 2)에 명시됩니다.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final">
+  <div class="wrap">
+    <h2 class="rv">Your Idea,<br><span class="fill-grad">The Next Value.</span></h2>
+    <p class="rv" data-d="1">2026. 7. 10. 공고 — 지금 팀을 모으고, 도시의 다음 가치를 설계하세요.</p>
+    <a class="btn btn-lime magnetic rv" data-d="2">접수하기 →</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>2026 마스턴투자운용 아이디어 공모전 (성수 무신사 E4 개발사업 프로젝트)</b><br>주최 마스턴투자운용 · 운영 HR운영팀 · 홍보 커뮤니케이션실<br>문의 contest@mastern.co.kr</div>
+    <div style="text-align:right">본 페이지 내용은 2026. 7. 10. 공고문 및 RFP 기준으로 확정됩니다.<br>© 2026 Mastern Investment Management. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+// ===== custom cursor =====
+const cur = document.getElementById('cursor');
+addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; }, { passive: true });
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.classList.add('grow'));
+  el.addEventListener('mouseleave', () => cur.classList.remove('grow'));
+});
+
+// ===== scroll reveal =====
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// ===== count-up =====
+function countUp(el) {
+  const target = +el.dataset.count, dur = 1700, t0 = performance.now();
+  (function tick(t) {
+    const p = Math.min((t - t0) / dur, 1), ease = 1 - Math.pow(1 - p, 4);
+    el.textContent = Math.round(target * ease).toLocaleString('ko-KR');
+    if (p < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); }
+}), { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+// ===== Value-Add visual: buildings rise + line draw + index counter 100→168 =====
+const vaV = document.getElementById('vaVisual');
+new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  vaV.classList.add('run');
+  const el = document.getElementById('vaCounter'), t0 = performance.now(), dur = 2600;
+  (function tick(t) {
+    const p = Math.min((t - t0) / dur, 1), ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(100 + 68 * ease);
+    if (p < 1) requestAnimationFrame(tick);
+  })(t0);
+}), { threshold: 0.45 }).observe(vaV);
+
+// ===== timeline fill + dots =====
+new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  document.getElementById('tlFill').style.width = '100%';
+  document.querySelectorAll('.tl-item').forEach((s, i) => setTimeout(() => s.classList.add('on'), 260 + i * 300));
+}), { threshold: 0.35 }).observe(document.getElementById('tlRail'));
+
+// ===== D-day (마감 2026-08-11) =====
+const dl = new Date('2026-08-11T23:59:59+09:00');
+const dd = Math.ceil((dl - new Date()) / 86400000);
+document.getElementById('dday2').textContent = dd > 0 ? 'D-' + dd : (dd === 0 ? 'D-DAY' : 'CLOSED');
+
+// ===== FAQ =====
+document.querySelectorAll('.fq button').forEach(btn => btn.addEventListener('click', () => {
+  const item = btn.parentElement, ans = item.querySelector('.ans'), open = item.classList.contains('open');
+  document.querySelectorAll('.fq.open').forEach(o => { o.classList.remove('open'); o.querySelector('.ans').style.maxHeight = 0; });
+  if (!open) { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+}));
+
+// ===== 3D tilt on award cards =====
+document.querySelectorAll('.tilt').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const rx = ((e.clientY - r.top) / r.height - .5) * -10;
+    const ry = ((e.clientX - r.left) / r.width - .5) * 10;
+    card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave', () => card.style.transform = '');
+});
+
+// ===== magnetic buttons =====
+document.querySelectorAll('.magnetic').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`;
+  });
+  btn.addEventListener('mouseleave', () => btn.style.transform = '');
+});
+
+// ===== hero video parallax (subtle) =====
+const hv = document.querySelector('.hero-video video');
+addEventListener('scroll', () => {
+  const y = scrollY;
+  if (hv && y < innerHeight) hv.style.transform = `translateY(${y * .18}px) scale(1.06)`;
+}, { passive: true });
+</script>
+</body>
+</html>

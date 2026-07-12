@@ -1,0 +1,477 @@
+<html lang="ko"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E4 밸류애드 아이디어 공모전 접수안내</title>
+  <style>
+    :root {
+      --ink: #18202c;
+      --muted: #5f6b7a;
+      --line: #d8dde5;
+      --paper: #ffffff;
+      --soft: #f4f7fb;
+      --accent: #0f766e;
+      --accent-dark: #0b4f4a;
+      --gold: #b7791f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", Arial, sans-serif;
+      line-height: 1.65;
+      background: var(--paper);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .hero {
+      min-height: 78vh;
+      display: grid;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(13, 31, 38, 0.92), rgba(13, 31, 38, 0.62)),
+        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=80") center/cover;
+      color: #fff;
+      padding: 72px 24px 56px;
+    }
+
+    .wrap {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: #9ee7df;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 840px;
+      font-size: clamp(42px, 7vw, 84px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 24px 0 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 21px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 8px;
+      font-weight: 800;
+      text-decoration: none;
+      background: #fff;
+      color: #102127;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: #fff;
+    }
+
+    .quick {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quick div {
+      background: var(--paper);
+      padding: 22px 24px;
+    }
+
+    .quick strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent-dark);
+      font-size: 15px;
+    }
+
+    .quick span {
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    main {
+      background: var(--paper);
+    }
+
+    section {
+      padding: 72px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    section:nth-child(even) {
+      background: var(--soft);
+    }
+
+    h2 {
+      margin: 0 0 22px;
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 28px 0 10px;
+      font-size: 21px;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      padding: 26px;
+    }
+
+    .panel h3:first-child {
+      margin-top: 0;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .list li {
+      margin: 7px 0;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 18px;
+      align-items: start;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .step:first-child {
+      border-top: 0;
+    }
+
+    .date {
+      color: var(--accent-dark);
+      font-weight: 900;
+    }
+
+    .step p {
+      margin: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    th {
+      background: #edf3f1;
+      color: var(--accent-dark);
+      font-weight: 900;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .prize {
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .notice {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-left: 4px solid var(--accent);
+      background: #eef8f6;
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .apply-box {
+      background: var(--accent-dark);
+      color: #fff;
+      border-radius: 8px;
+      padding: 34px;
+    }
+
+    .apply-box p {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .apply-box .button {
+      margin-top: 14px;
+      border-color: #fff;
+    }
+
+    footer {
+      padding: 34px 24px;
+      color: var(--muted);
+      background: #101820;
+      font-size: 14px;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        min-height: 72vh;
+        padding-top: 54px;
+      }
+
+      .lead {
+        font-size: 18px;
+      }
+
+      .quick,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      section {
+        padding: 52px 20px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">마스턴투자운용 주최</p>
+      <h1>E4 밸류애드 아이디어 공모전</h1>
+      <p class="lead">실제 개발사업을 기반으로 E4의 가치 제고(Value-add)를 위한 창의적인 개발 및 활용 아이디어를 제안해 주세요.</p>
+      <div class="hero-actions">
+        <a class="button" href="#apply">접수 방법 확인</a>
+        <a class="button secondary" href="#schedule">일정 보기</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="quick">
+    <div>
+      <strong>참가 대상</strong>
+      <span>전국 대학(원)생</span>
+    </div>
+    <div>
+      <strong>참가 형태</strong>
+      <span>2~3인 팀</span>
+    </div>
+    <div>
+      <strong>접수 마감</strong>
+      <span>2026. 8. 11.</span>
+    </div>
+    <div>
+      <strong>총 상금</strong>
+      <span>1,700만원</span>
+    </div>
+  </div>
+
+  <main>
+    <section id="overview">
+      <div class="wrap grid">
+        <div>
+          <h2>공모전 소개</h2>
+          <p>마스턴투자운용은 청년 인재들의 창의적인 아이디어를 실제 개발사업에 접목하고, 부동산 개발 및 투자 분야에 대한 이해를 높이기 위해 E4 밸류애드 아이디어 공모전을 개최합니다.</p>
+          <p>이번 공모전은 단순 아이디어 제안이 아니라 실제 프로젝트를 기반으로 한 실전형 공모전입니다. 미래 부동산 산업을 이끌어 갈 우수 인재를 발굴하고 산학협력 네트워크를 강화하는 것을 목표로 합니다.</p>
+        </div>
+        <div class="panel">
+          <h3>공모 주제</h3>
+          <p>E4 개발사업의 가치 제고(Value-add)를 위한 창의적 개발 및 활용 아이디어 제안</p>
+          <h3>참가 자격</h3>
+          <ul class="list">
+            <li>전국 대학생 및 대학원생</li>
+            <li>2~3인 팀 구성</li>
+            <li>부동산 개발, 투자, 공간 활용, 운영 전략에 관심 있는 팀</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <div class="wrap">
+        <h2>주요 일정</h2>
+        <p>세부 일정은 운영 상황에 따라 일부 조정될 수 있습니다.</p>
+        <div class="timeline">
+          <div class="step">
+            <div class="date">2026. 7. 13.</div>
+            <p>공모전 공고 및 RFP 배포</p>
+          </div>
+          <div class="step">
+            <div class="date">~ 2026. 8. 11.</div>
+            <p>참가 신청 및 작품 접수</p>
+          </div>
+          <div class="step">
+            <div class="date">2026. 8. 12. ~ 8. 17.</div>
+            <p>1차 서류심사</p>
+          </div>
+          <div class="step">
+            <div class="date">2026. 8. 18.</div>
+            <p>Final PT 대상자 발표</p>
+          </div>
+          <div class="step">
+            <div class="date">2026. 8. 21.</div>
+            <p>Final Presentation</p>
+          </div>
+          <div class="step">
+            <div class="date">2026. 8. 27.</div>
+            <p>시상식</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prize">
+      <div class="wrap">
+        <h2>시상 계획</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>팀 수</th>
+              <th>시상 내용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>대상</td>
+              <td>1팀</td>
+              <td class="prize">500만원</td>
+            </tr>
+            <tr>
+              <td>금상</td>
+              <td>2팀</td>
+              <td class="prize">각 300만원</td>
+            </tr>
+            <tr>
+              <td>은상</td>
+              <td>2팀</td>
+              <td class="prize">각 200만원</td>
+            </tr>
+            <tr>
+              <td>동상</td>
+              <td>2팀</td>
+              <td class="prize">각 100만원</td>
+            </tr>
+            <tr>
+              <td>특별상</td>
+              <td>3팀</td>
+              <td>소정의 상품</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="notice">총 상금은 1,700만원이며, 특별상 상품은 별도 수여됩니다.</div>
+      </div>
+    </section>
+
+    <section id="apply">
+      <div class="wrap grid">
+        <div>
+          <h2>접수 방법</h2>
+          <p>참가 신청과 작품 제출은 별도 RFP 및 제출 양식에 따라 진행됩니다. RFP 배포 이후 안내된 양식을 작성해 접수 마감일까지 제출해 주세요.</p>
+          <h3>제출 전 확인 사항</h3>
+          <ul class="list">
+            <li>팀원 전원이 참가 대상에 해당하는지 확인</li>
+            <li>2~3인 팀 구성 요건 확인</li>
+            <li>RFP의 주제 정의와 제출 양식 확인</li>
+            <li>접수 마감일 2026년 8월 11일 준수</li>
+            <li>Final PT 대상자 발표 및 발표 일정 확인</li>
+          </ul>
+        </div>
+        <div class="apply-box">
+          <h2>접수 준비</h2>
+          <p>공모전 RFP와 제출 양식은 공고일에 맞춰 안내될 예정입니다. 접수 링크, 제출 이메일, 문의처는 확정 후 이 영역에 반영해 주세요.</p>
+          <a class="button" href="#">RFP 다운로드 예정</a>
+          <p style="margin-top: 18px;">문의처: 추후 기재</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>주최: 마스턴투자운용</span>
+      <span>본 페이지는 E4 밸류애드 아이디어 공모전 접수안내 초안입니다.</span>
+    </div>
+  </footer>
+
+
+
+</body></html>
